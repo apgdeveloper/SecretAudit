@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --color-primary: #1B2B4B;
+  --color-accent: #F5820D;
+  --color-success: #2ECC71;
+  --color-bg-light: #F8F9FA;
+  --color-bg-dark: #0F1923;
+  --shadow-soft: 0 10px 30px -5px rgba(0, 0, 0, 0.1);
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-bg-light text-primary antialiased;
+  }
+}
+
+.markdown-body {
+  @apply text-primary/80 leading-relaxed;
+}
+
+.glass-card {
+  @apply bg-white/80 backdrop-blur-sm border border-white/20 shadow-lg hover:shadow-xl transition-all duration-300;
+}
+
+.section-reveal {
+  @apply opacity-0 translate-y-8;
+}
+
+@keyframes pulse-soft {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.4); }
+  70% { transform: scale(1.1); box-shadow: 0 0 0 15px rgba(46, 204, 113, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(46, 204, 113, 0); }
+}
+
+.animate-pulse-whatsapp {
+  animation: pulse-soft 2s infinite;
+}

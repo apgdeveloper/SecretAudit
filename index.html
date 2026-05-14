@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecretAudit | Mystery Shopping & CX Audit Chandigarh</title>
+    <meta name="description" content="Professional Mystery Shopping and Customer Experience Auditing service based in Chandigarh. We provide data-driven visual reports for businesses.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS 4 CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --primary: #1B2B4B;
+            --accent: #F5820D;
+            --success: #2ECC71;
+            --bg-light: #F8F9FA;
+            --bg-dark: #0F1923;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--primary);
+            overflow-x: hidden;
+        }
+
+        .shadow-soft {
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .section-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes pulse-whatsapp {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4); }
+            70% { transform: scale(1.1); box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        .animate-pulse-whatsapp {
+            animation: pulse-whatsapp 2s infinite;
+        }
+
+        .nav-link.active {
+            color: var(--accent);
+            border-bottom: 2px solid var(--accent);
+        }
+
+        /* Page Transitions */
+        .page-content {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .grid-pattern {
+            background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header id="main-header" class="fixed top-0 z-50 w-full transition-all duration-300 py-5">
+        <div class="container mx-auto px-4 lg:px-8">
+            <nav class="flex items-center justify-between">
+                <a href="#home" class="flex items-center gap-3">
+                    <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="18" cy="18" r="12" stroke="#F5820D" stroke-width="3"/>
+                        <path d="M26 26L34 34" stroke="#F5820D" stroke-width="3" stroke-linecap="round"/>
+                        <ellipse cx="18" cy="18" rx="6" ry="3" fill="#F5820D" opacity="0.2"/>
+                        <circle cx="18" cy="18" r="2" fill="#1B2B4B"/>
+                    </svg>
+                    <span class="text-2xl font-bold tracking-tight text-[#1B2B4B]">
+                        Secret<span class="text-[#F5820D]">Audit</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Nav -->
+                <div class="hidden lg:flex items-center gap-8">
+                    <a href="#home" class="nav-link text-sm font-semibold transition-all hover:text-[#F5820D]">Home</a>
+                    <a href="#how-it-works" class="nav-link text-sm font-semibold transition-all hover:text-[#F5820D]">How It Works</a>
+                    <a href="#sample-report" class="nav-link text-sm font-semibold transition-all hover:text-[#F5820D]">Sample Report</a>
+                    <a href="#industries" class="nav-link text-sm font-semibold transition-all hover:text-[#F5820D]">Industries</a>
+                    <a href="#contact" class="nav-link text-sm font-semibold transition-all hover:text-[#F5820D]">Contact</a>
+                    <a href="#contact" class="bg-[#F5820D] text-white px-5 py-2 rounded-full text-xs font-bold transition-all hover:bg-[#E0760C] hover:shadow-lg active:scale-95">Request Free Audit</a>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" class="lg:hidden text-[#1B2B4B]">
+                    <i data-lucide="menu" size="28"></i>
+                </button>
+            </nav>
+        </div>
+        
+        <!-- Mobile Nav -->
+        <div id="mobile-menu" class="hidden lg:hidden absolute top-full left-0 w-full bg-white shadow-xl border-t">
+            <div class="flex flex-col p-6 gap-4">
+                <a href="#home" class="mobile-nav-link text-lg font-medium py-2">Home</a>
+                <a href="#how-it-works" class="mobile-nav-link text-lg font-medium py-2">How It Works</a>
+                <a href="#sample-report" class="mobile-nav-link text-lg font-medium py-2">Sample Report</a>
+                <a href="#industries" class="mobile-nav-link text-lg font-medium py-2">Industries</a>
+                <a href="#contact" class="mobile-nav-link text-lg font-medium py-2">Contact</a>
+                <a href="#contact" class="bg-[#F5820D] text-white text-center py-4 rounded-xl text-lg font-semibold mt-4">Get Your Free Audit</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-16">
+        <!-- PAGE: HOME -->
+        <div id="page-home" class="page-content active">
+            <!-- Hero -->
+            <section class="relative min-h-[90vh] flex items-center bg-[#0F1923] text-white overflow-hidden">
+                <div class="absolute inset-0 grid-pattern opacity-10"></div>
+                <div class="container mx-auto px-4 lg:px-8 relative z-10">
+                    <div class="max-w-4xl">
+                        <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold leading-[1.1] mb-6">
+                            Do You Really Know What Your Customers Experience <span class="text-[#F5820D] underline decoration-4 underline-offset-8">When You're Not Watching?</span>
+                        </h1>
+                        <p class="text-lg md:text-xl text-white/70 max-w-2xl mb-10 leading-relaxed">
+                            SecretAudit sends trained undercover visitors to your business and delivers a detailed analytics report — so you can fix problems before they cost you customers.
+                        </p>
+                        <div class="flex flex-col sm:row gap-4">
+                            <a href="#contact" class="bg-[#F5820D] text-white px-8 py-4 rounded-full text-lg font-bold hover:bg-[#E0760C] transition-all shadow-xl text-center">Get Your Free Audit</a>
+                            <a href="#sample-report" class="bg-white/10 text-white backdrop-blur-md border border-white/20 px-8 py-4 rounded-full text-lg font-bold hover:bg-white/20 transition-all text-center">See Sample Report</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Trust Bar -->
+            <section class="py-12 bg-white">
+                <div class="container mx-auto px-4 lg:px-8">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+                        <div class="flex flex-col items-center text-center p-6 border-r last:border-0 border-gray-100 section-reveal">
+                            <i data-lucide="search" class="text-[#F5820D] mb-4"></i>
+                            <div class="text-3xl font-bold text-[#1B2B4B] mb-1">500+</div>
+                            <div class="text-xs text-gray-400 font-bold uppercase tracking-widest">Audits Completed</div>
+                        </div>
+                        <div class="flex flex-col items-center text-center p-6 border-r last:border-0 border-gray-100 section-reveal">
+                            <i data-lucide="building" class="text-[#F5820D] mb-4"></i>
+                            <div class="text-3xl font-bold text-[#1B2B4B] mb-1">50+</div>
+                            <div class="text-xs text-gray-400 font-bold uppercase tracking-widest">Businesses Served</div>
+                        </div>
+                        <div class="flex flex-col items-center text-center p-6 border-r last:border-0 border-gray-100 section-reveal">
+                            <i data-lucide="bar-chart-3" class="text-[#F5820D] mb-4"></i>
+                            <div class="text-3xl font-bold text-[#1B2B4B] mb-1">15+</div>
+                            <div class="text-xs text-gray-400 font-bold uppercase tracking-widest">Industries Covered</div>
+                        </div>
+                        <div class="flex flex-col items-center text-center p-6 border-r last:border-0 border-gray-100 section-reveal">
+                            <i data-lucide="map-pin" class="text-[#F5820D] mb-4"></i>
+                            <div class="text-3xl font-bold text-[#1B2B4B] mb-1">Tricity</div>
+                            <div class="text-xs text-gray-400 font-bold uppercase tracking-widest">Coverage</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonials -->
+            <section class="py-24 bg-[#F8F9FA]">
+                <div class="container mx-auto px-4 lg:px-8">
+                    <div class="text-center mb-16 section-reveal">
+                        <h2 class="text-3xl md:text-5xl font-bold mb-4">What Our Clients Say</h2>
+                        <div class="h-1.5 w-24 bg-[#F5820D] mx-auto rounded-full"></div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-white p-8 rounded-3xl shadow-soft section-reveal">
+                            <p class="italic text-gray-600 mb-8 block font-medium">"SecretAudit showed us exactly where we were losing customers. The report was so detailed and visual — our entire management team could understand it instantly."</p>
+                            <div class="font-bold">Rajiv Sharma</div>
+                            <div class="text-xs text-gray-400">Owner, Café Ambrosia, Sector 17</div>
+                        </div>
+                        <div class="bg-white p-8 rounded-3xl shadow-soft section-reveal" style="transition-delay: 0.1s">
+                            <p class="italic text-gray-600 mb-8 block font-medium">"We had no idea our staff was behaving differently when managers weren't around. SecretAudit caught issues we never would have found ourselves."</p>
+                            <div class="font-bold">Priya Mehta</div>
+                            <div class="text-xs text-gray-400">GM, AutoEdge Showroom, Mohali</div>
+                        </div>
+                        <div class="bg-white p-8 rounded-3xl shadow-soft section-reveal" style="transition-delay: 0.2s">
+                            <p class="italic text-gray-600 mb-8 block font-medium">"The monthly tracking report helps us see improvement over time. Best investment we made for our customer experience."</p>
+                            <div class="font-bold">Harpreet Singh</div>
+                            <div class="text-xs text-gray-400">Director, MedPlus Clinic, Panchkula</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE: HOW IT WORKS -->
+        <div id="page-how-it-works" class="page-content">
+            <section class="container mx-auto px-4 lg:px-8 py-20">
+                <div class="max-w-3xl mb-16 section-reveal">
+                    <h1 class="text-4xl md:text-6xl font-bold mb-6">Our Process is <span class="text-[#F5820D] underline decoration-4">Invisible</span></h1>
+                    <p class="text-xl text-gray-500 font-medium">We translate real-world interactions into actionable business data through a rigorous 6-step methodology.</p>
+                </div>
+
+                <div class="space-y-12 max-w-4xl">
+                    <div class="flex gap-8 section-reveal">
+                        <div class="w-12 h-12 bg-[#1B2B4B] text-white flex items-center justify-center rounded-full shrink-0 font-bold">1</div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">You Contact Us</h3>
+                            <p class="text-gray-500">Tell us about your business and goals. We set up a custom briefing.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-8 section-reveal">
+                        <div class="w-12 h-12 bg-[#1B2B4B] text-white flex items-center justify-center rounded-full shrink-0 font-bold">2</div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">We Design Your Audit</h3>
+                            <p class="text-gray-500">Creating a custom checklist based on your industry and brand standards.</p>
+                        </div>
+                    </div>
+                    <!-- Add more as needed -->
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE: SAMPLE REPORT -->
+        <div id="page-sample-report" class="page-content">
+            <section class="container mx-auto px-4 lg:px-8 py-20">
+                <div class="bg-[#1B2B4B] text-white rounded-[2rem] p-10 md:p-16 mb-16 text-center section-reveal">
+                    <h1 class="text-3xl md:text-5xl font-bold mb-4">Sample Visual Report</h1>
+                    <p class="text-white/60">This is the level of clarity every client receives.</p>
+                </div>
+
+                <!-- Dashboard Mockup -->
+                <div class="grid grid-cols-12 gap-6 mb-12">
+                    <div class="col-span-12 lg:col-span-4 bg-white p-8 rounded-3xl shadow-soft flex flex-col items-center">
+                        <h3 class="text-sm font-bold uppercase tracking-widest mb-8">Overall Score</h3>
+                        <div class="relative w-48 h-48">
+                            <canvas id="doughnutChart"></canvas>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                <span class="text-5xl font-black">72</span>
+                                <span class="text-xs text-gray-400 font-bold">/ 100</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-span-12 lg:col-span-8 bg-white p-8 rounded-3xl shadow-soft">
+                        <h3 class="text-sm font-bold uppercase tracking-widest mb-8">Category Performance</h3>
+                        <div class="h-64">
+                            <canvas id="barChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="col-span-12 lg:col-span-12 bg-white p-8 rounded-3xl shadow-soft">
+                        <h3 class="text-sm font-bold uppercase tracking-widest mb-8">6-Month Trend</h3>
+                        <div class="h-64">
+                            <canvas id="lineChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE: INDUSTRIES -->
+        <div id="page-industries" class="page-content">
+            <section class="container mx-auto px-4 lg:px-8 py-20">
+                <h1 class="text-4xl md:text-6xl font-bold mb-16 section-reveal">Industries We Serve</h1>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 section-reveal">
+                    <div class="bg-white p-10 rounded-[2rem] shadow-soft hover:scale-105 transition-transform text-center">
+                        <div class="text-5xl mb-6">🍽️</div>
+                        <h3 class="font-bold text-lg mb-2">Restaurants</h3>
+                        <p class="text-xs text-gray-400">Service, Hygiene, Speed</p>
+                    </div>
+                    <div class="bg-white p-10 rounded-[2rem] shadow-soft hover:scale-105 transition-transform text-center">
+                        <div class="text-5xl mb-6">🛍️</div>
+                        <h3 class="font-bold text-lg mb-2">Retail</h3>
+                        <p class="text-xs text-gray-400">Knowledge, Sales, Layout</p>
+                    </div>
+                    <div class="bg-white p-10 rounded-[2rem] shadow-soft hover:scale-105 transition-transform text-center">
+                        <div class="text-5xl mb-6">🚗</div>
+                        <h3 class="font-bold text-lg mb-2">Auto</h3>
+                        <p class="text-xs text-gray-400">Process, Follow-up, CRM</p>
+                    </div>
+                    <div class="bg-white p-10 rounded-[2rem] shadow-soft hover:scale-105 transition-transform text-center">
+                        <div class="text-5xl mb-6">🏥</div>
+                        <h3 class="font-bold text-lg mb-2">Healthcare</h3>
+                        <p class="text-xs text-gray-400">Behavior, Wait-time, Setup</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE: CONTACT -->
+        <div id="page-contact" class="page-content">
+            <section class="container mx-auto px-4 lg:px-8 py-20">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                    <div class="section-reveal">
+                        <h1 class="text-4xl md:text-6xl font-bold mb-6">Let's Talk Truth.</h1>
+                        <p class="text-lg text-gray-500 mb-8">Tell us about your business and get your first audit absolutely free.</p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex gap-4 items-center">
+                                <div class="w-12 h-12 bg-[#F5820D]/10 text-[#F5820D] rounded-xl flex items-center justify-center"><i data-lucide="mail"></i></div>
+                                <span class="font-bold">hello@secretaudit.in</span>
+                            </div>
+                            <div class="flex gap-4 items-center">
+                                <div class="w-12 h-12 bg-[#F5820D]/10 text-[#F5820D] rounded-xl flex items-center justify-center"><i data-lucide="phone"></i></div>
+                                <span class="font-bold">+91 79866 25492</span>
+                            </div>
+                            <div class="flex gap-4 items-center">
+                                <div class="w-12 h-12 bg-[#F5820D]/10 text-[#F5820D] rounded-xl flex items-center justify-center"><i data-lucide="map-pin"></i></div>
+                                <span class="font-bold">Chandigarh, India</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-3xl shadow-soft section-reveal">
+                        <form id="contact-form" class="space-y-6">
+                            <input required type="text" placeholder="Full Name" class="w-full bg-[#F8F9FA] px-6 py-4 rounded-xl border-0 focus:ring-2 focus:ring-[#F5820D] outline-none">
+                            <input required type="text" placeholder="Business Name" class="w-full bg-[#F8F9FA] px-6 py-4 rounded-xl border-0 focus:ring-2 focus:ring-[#F5820D] outline-none">
+                            <input required type="tel" placeholder="Phone Number" class="w-full bg-[#F8F9FA] px-6 py-4 rounded-xl border-0 focus:ring-2 focus:ring-[#F5820D] outline-none">
+                            <textarea placeholder="Tell us about your concern..." rows="4" class="w-full bg-[#F8F9FA] px-6 py-4 rounded-xl border-0 focus:ring-2 focus:ring-[#F5820D] outline-none"></textarea>
+                            <button type="submit" class="w-full bg-[#F5820D] text-white py-5 rounded-xl font-bold text-lg hover:bg-[#E0760C] transition-all">Request Free Audit</button>
+                        </form>
+                        <div id="form-success" class="hidden text-center py-10">
+                            <div class="text-[#2ECC71] text-5xl mb-4 font-bold">✓</div>
+                            <h3 class="text-2xl font-bold mb-2">Request Sent!</h3>
+                            <p class="text-gray-400">We will call you back within 2 hours.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#0F1923] text-white/50 py-12 border-t border-white/5">
+        <div class="container mx-auto px-4 lg:px-8 text-center">
+            <div class="flex items-center justify-center gap-2 mb-6">
+                <svg width="32" height="32" viewBox="0 0 40 40" fill="none" class="text-[#F5820D]">
+                    <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2.5"/>
+                    <circle cx="20" cy="20" r="3" fill="currentColor"/>
+                    <path d="M28 28L36 36" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+                <span class="text-xl font-bold text-white uppercase tracking-widest">SecretAudit</span>
+            </div>
+            <p class="text-sm mb-6">Chandigarh • Mohali • Panchkula</p>
+            <p class="text-xs">© 2026 SecretAudit. Built for performance and clarity.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating -->
+    <a href="https://wa.me/917986625492" target="_blank" class="fixed bottom-6 right-6 z-[60] bg-[#25D366] text-white p-4 rounded-full shadow-2xl animate-pulse-whatsapp hover:scale-110 transition-transform flex items-center gap-2">
+        <i data-lucide="message-circle" size="24"></i>
+        <span class="font-bold text-xs uppercase hidden md:block">Chat with Expert</span>
+    </a>
+
+    <script>
+        // Init Lucide
+        lucide.createIcons();
+
+        // Single Page Routing
+        const pages = document.querySelectorAll('.page-content');
+        const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+
+        function navigate(hash) {
+            const pageId = hash || '#home';
+            pages.forEach(p => p.classList.remove('active'));
+            const activePage = document.getElementById('page-' + pageId.replace('#', ''));
+            if(activePage) activePage.classList.add('active');
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('href') === pageId) link.classList.add('active');
+            });
+
+            window.scrollTo(0, 0);
+            mobileMenu.classList.add('hidden');
+            
+            // Re-render charts if on sample report
+            if(pageId === '#sample-report') initCharts();
+        }
+
+        window.addEventListener('hashchange', () => navigate(window.location.hash));
+        window.addEventListener('load', () => navigate(window.location.hash));
+
+        // Mobile Menu Toggle
+        mobileMenuBtn.onclick = () => mobileMenu.classList.toggle('hidden');
+
+        // Header Scroll Effect
+        window.onscroll = () => {
+            const header = document.getElementById('main-header');
+            if(window.scrollY > 50) {
+                header.classList.add('bg-white/95', 'shadow-soft', 'py-3');
+                header.classList.remove('bg-transparent', 'py-5');
+            } else {
+                header.classList.remove('bg-white/95', 'shadow-soft', 'py-3');
+                header.classList.add('bg-transparent', 'py-5');
+            }
+
+            // Scroll Reveal
+            document.querySelectorAll('.section-reveal').forEach(el => {
+                if(el.getBoundingClientRect().top < window.innerHeight - 100) {
+                    el.classList.add('active');
+                }
+            });
+        };
+
+        // Charts
+        let chartsCreated = false;
+        function initCharts() {
+            if(chartsCreated) return;
+            chartsCreated = true;
+
+            // Doughnut
+            new Chart(document.getElementById('doughnutChart'), {
+                type: 'doughnut',
+                data: {
+                    datasets: [{
+                        data: [72, 28],
+                        backgroundColor: ['#2ECC71', '#F1F3F6'],
+                        borderWidth: 0,
+                        circumference: 240,
+                        rotation: 240,
+                        cutout: '85%'
+                    }]
+                },
+                options: { plugins: { tooltip: { enabled: false }, legend: { display: false } }, responsive: true, maintainAspectRatio: false }
+            });
+
+            // Bar
+            new Chart(document.getElementById('barChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['Staff', 'Speed', 'Knowledge', 'Hygiene', 'Billing'],
+                    datasets: [{
+                        data: [65, 80, 70, 90, 75],
+                        backgroundColor: ['#F5820D', '#2ECC71', '#F5820D', '#2ECC71', '#2ECC71'],
+                        borderRadius: 6
+                    }]
+                },
+                options: { indexAxis: 'y', plugins: { legend: { display: false } }, scales: { x: { max: 100 } }, responsive: true, maintainAspectRatio: false }
+            });
+
+            // Line
+            new Chart(document.getElementById('lineChart'), {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [{
+                        data: [58, 61, 63, 67, 70, 72],
+                        borderColor: '#1B2B4B',
+                        backgroundColor: 'rgba(27, 43, 75, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: { plugins: { legend: { display: false } }, responsive: true, maintainAspectRatio: false }
+            });
+        }
+
+        // Form Submit
+        document.getElementById('contact-form').onsubmit = (e) => {
+            e.preventDefault();
+            e.target.classList.add('hidden');
+            document.getElementById('form-success').classList.remove('hidden');
+        };
+    </script>
+</body>
+</html>
